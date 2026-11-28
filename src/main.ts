@@ -1,20 +1,13 @@
-// Importa a função que inicializa uma aplicação Angular moderna (standalone) no navegador
+// Importa a função que inicializa uma aplicação Angular moderna no navegador
 import { bootstrapApplication } from '@angular/platform-browser';
 
-// Importa a função 'inject' responsável por ativar o rastreamento de visitantes da Vercel
-import { inject } from '@vercel/analytics';
-
-// Importa o componente raiz 'App' do arquivo app.ts (padrão da estrutura do seu projeto)
+// Importa o componente raiz 'App' do arquivo app.ts
 import { App } from './app/app';
 
-// Importa as configurações globais da aplicação (rotas, provedores, etc.)
+// Importa as configurações globais da aplicação
 import { appConfig } from './app/app.config';
 
-// Inicializa o Vercel Analytics antes de carregar o componente principal
-// Isso garante que a primeira visita já seja registrada assim que a página abrir
-inject();
-
-// Inicia a aplicação Angular montando o componente App com as configurações definidas
+// Inicia a aplicação Angular com o componente principal e as configurações padrão
 bootstrapApplication(App, appConfig)
-  // Caso ocorra algum erro crítico na inicialização, exibe o detalhe no console do navegador
+  // Exibe qualquer erro de inicialização no console caso ocorra
   .catch((err) => console.error(err));
