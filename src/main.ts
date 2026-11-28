@@ -1,3 +1,6 @@
+// Carrega o Zone.js antes de qualquer código Angular (obrigatório quando o NgZone está ativo)
+import 'zone.js';
+
 // Importa a função que inicializa uma aplicação Angular moderna no navegador
 import { bootstrapApplication } from '@angular/platform-browser';
 
